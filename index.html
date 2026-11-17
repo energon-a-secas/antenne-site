@@ -32,6 +32,7 @@
   <meta name="neo-repo" content="https://github.com/energon-a-secas/antenne-site">
   <meta name="neo-version" content="1.0.0">
   <meta name="neo-updated" content="Aug 2026">
+  <meta name="neo-category" content="neorgon">
   <link rel="alternate" type="application/rss+xml" title="Antenne: Neorgon fleet news" href="https://antenne.neorgon.com/feed.xml">
   <!-- Fleet design tokens: canonical, do not redeclare locally (PROJECTS.md section 5) -->
   <link rel="stylesheet" href="https://cdn.neorgon.org/v1.0.0/styles/base.css">
@@ -131,6 +132,16 @@
   <footer class="neo-footer" data-footer-mode="minimal">
     Stories come from the fleet's own work logs and ship only after approval at
     <a href="desk.html">the desk</a>.
+    <!-- neo-fleet:more -->
+    <nav class="neo-more" aria-label="More in Neorgon" data-category="neorgon" data-label-en="Neorgon" data-label-es="Neorgon">
+      <span class="neo-more__label" aria-hidden="true"><svg class="neo-more__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 12h12.2V7L12 2 3.3 7v10l8.7 5 7-4"/></svg><span class="neo-more__title">More in Neorgon</span></span>
+      <ul class="neo-more__list">
+        <li><a href="https://rewind.neorgon.com/">Rewind</a></li>
+        <li><a href="https://apps.neorgon.com/">Neorgon Apps</a></li>
+        <li><a class="neo-more__all" href="https://neorgon.com/neorgon/">All Neorgon tools</a></li>
+      </ul>
+    </nav>
+    <!-- /neo-fleet:more -->
   </footer>
 
   <!-- The archive itself, stamped by scripts/build-feed.py, same object as
