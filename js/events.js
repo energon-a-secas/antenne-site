@@ -79,7 +79,7 @@ export function bindEvents(s) {
   }, 120));
 
   $('feed').addEventListener('click', (e) => {
-    const toggle = e.target.closest('.post__toggle');
+    const toggle = e.target.closest('.post__toggle, .post__more');
     if (toggle) setOpen(s, toggle.dataset.id);
   });
 

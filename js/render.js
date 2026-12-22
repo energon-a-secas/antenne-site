@@ -20,19 +20,22 @@ function siteChip(post) {
   return '<span class="post__site">' + escHtml(post.site.replace(/-site$/, '')) + '</span>';
 }
 
+function linkHtml(l) {
+  return '<a class="btn btn--ghost btn--sm" href="' + escHtml(l.url)
+    + '" target="_blank" rel="noopener noreferrer">' + escHtml(l.label) + ' ↗</a>';
+}
+
 /** One story card. `opts`: { open, isNew, hero }.
     scripts/build-feed.py mirrors this markup (default state: closed, not new)
     for the publish-time stamp; change them together. */
 export function renderCard(post, opts = {}) {
   const open = !!opts.open;
   const cls = 'post card' + (opts.hero ? ' post--hero' : '') + (open ? ' post--open' : '');
+  // The first "Open X" link stays in sight; the others wait with the story.
+  const tryIt = post.links.find((l) => l.label.startsWith('Open '));
+  const rest = post.links.filter((l) => l !== tryIt);
   const bodyHtml = post.body.map((p) => '<p>' + escHtml(p) + '</p>').join('')
-    + (post.links.length
-      ? '<div class="post__links">' + post.links.map((l) =>
-          '<a class="btn btn--ghost btn--sm" href="' + escHtml(l.url)
-          + '" target="_blank" rel="noopener noreferrer">' + escHtml(l.label) + ' ↗</a>'
-        ).join('') + '</div>'
-      : '');
+    + (rest.length ? '<div class="post__links">' + rest.map(linkHtml).join('') + '</div>' : '');
   return '<article class="' + cls + '" data-id="' + escHtml(post.id) + '" id="post-' + escHtml(post.id) + '">'
     + '<div class="post__meta">'
     + '<time datetime="' + escHtml(post.date) + '">' + fmtDate(post.date) + '</time>'
@@ -43,6 +46,11 @@ export function renderCard(post, opts = {}) {
     + '<h3 class="post__title"><button type="button" class="post__toggle" data-id="'
     + escHtml(post.id) + '" aria-expanded="' + open + '">' + escHtml(post.title) + '</button></h3>'
     + '<p class="post__summary">' + escHtml(post.summary) + '</p>'
+    + '<div class="post__actions">'
+    + '<button type="button" class="btn btn--ghost btn--sm post__more" data-id="' + escHtml(post.id)
+    + '" tabindex="-1" aria-hidden="true">' + (open ? 'Show less' : 'Read more') + '</button>'
+    + (tryIt ? linkHtml(tryIt) : '')
+    + '</div>'
     + '<div class="post__body"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div>'
     + '</article>';
 }
