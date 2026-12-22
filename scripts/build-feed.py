@@ -524,16 +524,21 @@ def site_chip(p: dict) -> str:
     return '<span class="post__site">' + esc_html(re.sub(r"-site$", "", site)) + "</span>"
 
 
+def link_html(l: dict) -> str:
+    """Mirror of js/render.js linkHtml."""
+    return ('<a class="btn btn--ghost btn--sm" href="' + esc_html(l["url"])
+            + '" target="_blank" rel="noopener noreferrer">' + esc_html(l["label"]) + " ↗</a>")
+
+
 def render_card(p: dict, hero: bool = False) -> str:
     """Mirror of js/render.js renderCard with open=false, isNew=false."""
     cls = "post card" + (" post--hero" if hero else "")
     body = "".join("<p>" + esc_html(par) + "</p>" for par in p.get("body", []))
     links = p.get("links", [])
-    if links:
-        body += ('<div class="post__links">' + "".join(
-            '<a class="btn btn--ghost btn--sm" href="' + esc_html(l["url"])
-            + '" target="_blank" rel="noopener noreferrer">' + esc_html(l["label"]) + " ↗</a>"
-            for l in links) + "</div>")
+    try_it = next((l for l in links if l["label"].startswith("Open ")), None)
+    rest = [l for l in links if l is not try_it]
+    if rest:
+        body += '<div class="post__links">' + "".join(map(link_html, rest)) + "</div>"
     return ('<article class="' + cls + '" data-id="' + esc_html(p["id"])
             + '" id="post-' + esc_html(p["id"]) + '">'
             + '<div class="post__meta">'
@@ -544,6 +549,11 @@ def render_card(p: dict, hero: bool = False) -> str:
             + '<h3 class="post__title"><button type="button" class="post__toggle" data-id="'
             + esc_html(p["id"]) + '" aria-expanded="false">' + esc_html(p["title"]) + "</button></h3>"
             + '<p class="post__summary">' + esc_html(p["summary"]) + "</p>"
+            + '<div class="post__actions">'
+            + '<button type="button" class="btn btn--ghost btn--sm post__more" data-id="' + esc_html(p["id"])
+            + '" tabindex="-1" aria-hidden="true">Read more</button>'
+            + (link_html(try_it) if try_it else "")
+            + "</div>"
             + '<div class="post__body" hidden>' + body + "</div>"
             + "</article>")
 

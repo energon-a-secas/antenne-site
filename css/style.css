@@ -623,6 +623,12 @@ button:active,
   line-height: 1.55;
   max-width: 68ch;
 }
+.post__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
 .post__body {
   margin-top: var(--space-3);
   padding-top: var(--space-3);
